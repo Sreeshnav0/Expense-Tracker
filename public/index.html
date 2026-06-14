@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Expense Tracker</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>Expense Tracker</h1>
+      <p>Track your spending with a simple website.</p>
+    </header>
+
+    <section class="form-card">
+      <h2>Add Expense</h2>
+      <form id="expense-form">
+        <label>
+          Description
+          <input type="text" name="description" id="description" placeholder="Coffee, groceries" required />
+        </label>
+        <label>
+          Amount
+          <input type="number" name="amount" id="amount" placeholder="10.00" step="0.01" min="0.01" required />
+        </label>
+        <label>
+          Category
+          <select name="category" id="category" required>
+            <option value="">Select category</option>
+            <option value="Food">Food</option>
+            <option value="Transport">Transport</option>
+            <option value="Shopping">Shopping</option>
+            <option value="Bills">Bills</option>
+            <option value="Other">Other</option>
+          </select>
+        </label>
+        <label>
+          Date
+          <input type="date" name="date" id="date" required />
+        </label>
+        <button type="submit">Add Expense</button>
+      </form>
+    </section>
+
+    <section class="list-card">
+      <div class="list-header">
+        <h2>Expenses</h2>
+        <span id="total">Total: $0.00</span>
+      </div>
+      <table>
+        <thead>
+          <tr>
+            <th>Description</th>
+            <th>Category</th>
+            <th>Date</th>
+            <th>Amount</th>
+            <th>Action</th>
+          </tr>
+        </thead>
+        <tbody id="expense-list"></tbody>
+      </table>
+      <p id="empty-message">No expenses yet. Add one above.</p>
+    </section>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
